@@ -104,4 +104,4 @@ Sonraki aşamalarda eklenecekler:
 
 ## Yapay zekâ kullanımı
 
-Bu projenin kodları, testleri ve belgeleri yapay zekâ (Claude) desteğiyle hazırlanmıştır. Kullanım düzeyi: **5 – Tüm Proje**.
+Kullanım düzeyi: **3 – Orta** (öğretim elemanının güncel yönergesine göre). Yapay zekâ (Claude); ekran kodlarının üretilmesinde, ekran geçişlerinin kurulmasında, testlerin yazılmasında ve belgelerin hazırlanmasında kullanıldı.
