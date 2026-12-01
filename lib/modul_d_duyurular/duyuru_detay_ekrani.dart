@@ -31,8 +31,12 @@ class DuyuruDetayEkrani extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   DurumRozeti(
-                    yazi: duyuru.resmi ? 'RESMİ DUYURU' : 'KULÜP DUYURUSU',
-                    renk: duyuru.resmi ? Renkler.siyah : Renkler.yaziGrisi,
+                    yazi: duyuru.uygulama
+                        ? 'UYGULAMA DUYURUSU'
+                        : (duyuru.resmi ? 'RESMİ DUYURU' : 'KULÜP DUYURUSU'),
+                    renk: duyuru.uygulama
+                        ? Renkler.yesil
+                        : (duyuru.resmi ? Renkler.siyah : Renkler.yaziGrisi),
                   ),
                   const SizedBox(height: 10),
                   BilgiSatiri(ikon: Icons.apartment, yazi: turkceBuyukHarf(duyuru.birim)),

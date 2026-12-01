@@ -10,6 +10,7 @@ class Duyuru {
   String birim; // yayımlayan birim (ör. Öğrenci İşleri)
   String tarih; // ör. "24 Kasım"
   bool resmi; // true: üniversitenin resmî duyurusu, false: kulüp duyurusu
+  bool uygulama; // true: uygulamanın kendisiyle ilgili duyuru (sürüm, bakım vb.)
   IconData ikon;
   Color renk;
   Color ikonRengi;
@@ -21,14 +22,49 @@ class Duyuru {
     required this.birim,
     required this.tarih,
     required this.resmi,
+    this.uygulama = false, // verilmezse uygulama duyurusu değildir
     required this.ikon,
     required this.renk,
     required this.ikonRengi,
   });
 }
 
+// Duyurunun hangi çipte (bölümde) görüneceğini söyler
+String duyuruTuru(Duyuru duyuru) {
+  if (duyuru.uygulama) return 'UYGULAMA';
+  if (duyuru.resmi) return 'RESMİ';
+  return 'KULÜP DUYURULARI';
+}
+
 // Örnek (mock) duyuru listesi. Yeni duyurular listenin başına eklenir.
 List<Duyuru> duyurular = [
+  // Uygulama ile ilgili duyurular (UYGULAMA DUYURULARI bölümünde görünür)
+  Duyuru(
+    baslik: 'Kampüs360 Yeni Sürüm',
+    ozet: 'Bildirimler artık bölümlere ayrıldı',
+    metin: 'Uygulamanın yeni sürümünde bildirimler kişisel bildirimler ve '
+        'uygulama bildirimleri olarak iki ayrı bölümde gösteriliyor.',
+    birim: 'Kampüs360 Ekibi',
+    tarih: '23 Kasım',
+    resmi: false,
+    uygulama: true,
+    ikon: Icons.system_update,
+    renk: const Color(0xFFE8F5E9),
+    ikonRengi: const Color(0xFF2E7D32),
+  ),
+  Duyuru(
+    baslik: 'Planlı Bakım Çalışması',
+    ozet: '30 Kasım 02:00-04:00 arası',
+    metin: 'Sunucu bakımı nedeniyle uygulama 30 Kasım gecesi 02:00-04:00 '
+        'saatleri arasında kısa süreli kullanılamayabilir.',
+    birim: 'Kampüs360 Ekibi',
+    tarih: '22 Kasım',
+    resmi: false,
+    uygulama: true,
+    ikon: Icons.build_circle,
+    renk: const Color(0xFFE3F2FD),
+    ikonRengi: const Color(0xFF1E4FD8),
+  ),
   Duyuru(
     baslik: 'Kulüp Tanıtım Günleri',
     ozet: '2-4 Aralık, Merkez Kütüphane',

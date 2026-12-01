@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kampus360/modul_a_kulupler/kulup_verileri.dart';
 import 'package:kampus360/modul_b_etkinlikler/etkinlik_verileri.dart';
 import 'package:kampus360/modul_c_katilim/katilim_verileri.dart';
+import 'package:kampus360/modul_d_duyurular/duyuru_verileri.dart';
 import 'package:kampus360/ortak/yardimcilar.dart';
 
 // Testlerde kullanılacak örnek etkinlik oluşturan yardımcı fonksiyon
@@ -94,6 +95,14 @@ void main() {
       expect(tarihVeSaatiCevir('31.02.2026', '14:00'), null); // olmayan tarih
       expect(tarihVeSaatiCevir('28-11-2026', '14:00'), null); // yanlış biçim
       expect(tarihVeSaatiCevir('28.11.2026', '25:00'), null); // yanlış saat
+    });
+  });
+
+  group('Duyuru türleri', () {
+    test('Uygulama duyuruları ayrı bölümde, resmî ve kulüp duyuruları kendi bölümünde', () {
+      expect(duyuruTuru(duyurular.firstWhere((d) => d.uygulama)), 'UYGULAMA');
+      expect(duyuruTuru(duyurular.firstWhere((d) => d.resmi)), 'RESMİ');
+      expect(duyuruTuru(duyurular.firstWhere((d) => !d.resmi && !d.uygulama)), 'KULÜP DUYURULARI');
     });
   });
 

@@ -21,7 +21,8 @@ class _DuyuruOlusturEkraniState extends State<DuyuruOlusturEkrani> {
   final _ozetKontrolcu = TextEditingController();
   final _metinKontrolcu = TextEditingController();
   final _birimKontrolcu = TextEditingController();
-  bool _resmi = true; // RESMİ / KULÜP DUYURUSU çipleri
+  // Seçili tür: 'RESMİ', 'KULÜP DUYURUSU' veya 'UYGULAMA DUYURUSU'
+  String _tur = 'RESMİ';
 
   @override
   void dispose() {
@@ -52,7 +53,8 @@ class _DuyuruOlusturEkraniState extends State<DuyuruOlusturEkrani> {
         metin: _metinKontrolcu.text.trim(),
         birim: _birimKontrolcu.text.trim(),
         tarih: '${bugun.day} ${aylar[bugun.month - 1]}',
-        resmi: _resmi,
+        resmi: _tur == 'RESMİ',
+        uygulama: _tur == 'UYGULAMA DUYURUSU',
         ikon: Icons.campaign,
         renk: const Color(0xFFFFF1C1),
         ikonRengi: const Color(0xFFD32F2F),
@@ -91,17 +93,15 @@ class _DuyuruOlusturEkraniState extends State<DuyuruOlusturEkrani> {
               Center(
                 child: Wrap(
                   spacing: 8,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.center,
                   children: [
-                    FiltreCipi(
-                      yazi: 'RESMİ',
-                      secili: _resmi,
-                      tiklandi: () => setState(() => _resmi = true),
-                    ),
-                    FiltreCipi(
-                      yazi: 'KULÜP DUYURUSU',
-                      secili: !_resmi,
-                      tiklandi: () => setState(() => _resmi = false),
-                    ),
+                    for (String tur in ['RESMİ', 'KULÜP DUYURUSU', 'UYGULAMA DUYURUSU'])
+                      FiltreCipi(
+                        yazi: tur,
+                        secili: _tur == tur,
+                        tiklandi: () => setState(() => _tur = tur),
+                      ),
                   ],
                 ),
               ),

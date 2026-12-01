@@ -13,7 +13,7 @@ KBU207 Mobil Uygulama Geliştirme dersi (2026–2027 Güz) dört kişilik grup p
 | Azra Sağman | Modül A – Kulüpler ve Üyelik | Kulüpler, Kulüp Detayı, Üyelik Başvurusu ve Durum, Başvuru Değerlendirme |
 | Eda Nur Çevik | Modül B – Etkinlik ve Gezi | Etkinlikler, Etkinlik Detayı, Etkinlik/Gezi Oluştur, Afiş Kaynağı Seç |
 | Yunus Emre Koçak | Modül C – Katılım ve Bildirimler | Bildirimler, Katılım Bildirim Formu, Katılımcı Listesi |
-| Yavuz Akkoç | Modül D – Resmî Duyurular ve Yönetim | Duyurular/Yönetim, Duyuru Detayı, Duyuru Yayımla, Kulüp Doğrulama, Rol Yönetimi |
+| Yavuz Akkoç | Modül D – Resmî Duyurular ve Yönetim | Duyurular/Yönetim (resmî, kulüp ve uygulama duyuruları), Duyuru Detayı, Duyuru Yayımla, Kulüp Doğrulama, Rol Yönetimi |
 
 ## Ekran görüntüleri
 
@@ -87,7 +87,7 @@ test/
 
 ```bash
 flutter analyze   # kod kontrolü
-flutter test      # 72 test
+flutter test      # 73 test
 ```
 
 ## Geliştirme durumu

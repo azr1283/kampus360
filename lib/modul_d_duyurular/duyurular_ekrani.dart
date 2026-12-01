@@ -21,7 +21,8 @@ class DuyurularEkrani extends StatefulWidget {
 }
 
 class _DuyurularEkraniState extends State<DuyurularEkrani> {
-  bool _resmiSecili = true; // true: RESMİ, false: KULÜP DUYURULARI
+  // Seçili çip: 'RESMİ', 'KULÜP DUYURULARI' veya 'UYGULAMA'
+  String _seciliTur = 'RESMİ';
 
   // Başka bir ekranı açar, geri dönünce bu ekranı yeniler (sayılar güncellensin)
   Future<void> _ekranAc(Widget ekran) async {
@@ -34,7 +35,7 @@ class _DuyurularEkraniState extends State<DuyurularEkrani> {
     // Seçili çipe göre duyuruları süz
     List<Duyuru> liste = [];
     for (Duyuru duyuru in duyurular) {
-      if (duyuru.resmi == _resmiSecili) liste.add(duyuru);
+      if (duyuruTuru(duyuru) == _seciliTur) liste.add(duyuru);
     }
 
     // Onay bekleyen kulüp sayısı (Modül A'nın verisi)
@@ -51,20 +52,21 @@ class _DuyurularEkraniState extends State<DuyurularEkrani> {
         Wrap(
           alignment: WrapAlignment.center,
           spacing: 8,
+          runSpacing: 8,
           children: [
-            FiltreCipi(
-              yazi: 'RESMİ',
-              secili: _resmiSecili,
-              tiklandi: () => setState(() => _resmiSecili = true),
-            ),
-            FiltreCipi(
-              yazi: 'KULÜP DUYURULARI',
-              secili: !_resmiSecili,
-              tiklandi: () => setState(() => _resmiSecili = false),
-            ),
+            for (String tur in ['RESMİ', 'KULÜP DUYURULARI', 'UYGULAMA'])
+              FiltreCipi(
+                yazi: tur,
+                secili: _seciliTur == tur,
+                tiklandi: () => setState(() => _seciliTur = tur),
+              ),
           ],
         ),
         const SizedBox(height: 16),
+        // Uygulama ile ilgili duyurular kendi başlığıyla ayrı bölümde
+        if (_seciliTur == 'UYGULAMA') const BolumBasligi(yazi: 'UYGULAMA DUYURULARI'),
+        if (liste.isEmpty)
+          const Text('Bu bölümde duyuru yok', style: TextStyle(fontSize: 12)),
         for (Duyuru duyuru in liste) _duyuruKarti(duyuru),
         // YÖNETİM kutusu ve yayımla butonu sadece admin'e görünür
         if (adminMi()) ...[
@@ -151,8 +153,10 @@ class _DuyurularEkraniState extends State<DuyurularEkrani> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   DurumRozeti(
-                    yazi: duyuru.resmi ? 'RESMİ' : 'KULÜP',
-                    renk: duyuru.resmi ? Renkler.siyah : Renkler.yaziGrisi,
+                    yazi: duyuru.uygulama ? 'UYGULAMA' : (duyuru.resmi ? 'RESMİ' : 'KULÜP'),
+                    renk: duyuru.uygulama
+                        ? Renkler.yesil
+                        : (duyuru.resmi ? Renkler.siyah : Renkler.yaziGrisi),
                   ),
                   const SizedBox(height: 4),
                   Text(
