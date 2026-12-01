@@ -1,0 +1,29 @@
+name: kampus360
+description: "Kampüs360 - kulüpler, etkinlikler ve duyurular tek yerde"
+# Paket pub.dev'e yanlışlıkla yüklenmesin diye
+publish_to: 'none'
+
+# Uygulama sürümü: 1.0.0 = sürüm adı, +1 = sürüm numarası
+version: 1.0.0+1
+
+# Hangi Dart sürümleriyle çalışır? Geniş bir aralık verdik ki
+# öğretmenin bilgisayarındaki Flutter sürümü biraz eski olsa da proje açılsın.
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+# Uygulamanın kullandığı paketler.
+# Bilerek ek paket kullanmadık: sadece Flutter'ın kendisi var.
+dependencies:
+  flutter:
+    sdk: flutter
+
+# Sadece geliştirme ve test sırasında kullanılan paketler
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Kod yazım kurallarını kontrol eden paket (flutter analyze bunu kullanır)
+  flutter_lints: ">=4.0.0 <7.0.0"
+
+flutter:
+  # Material ikonlarını (Icons.home, Icons.search ...) kullanabilmek için
+  uses-material-design: true
