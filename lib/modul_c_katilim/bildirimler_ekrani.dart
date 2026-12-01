@@ -57,10 +57,14 @@ class _BildirimlerEkraniState extends State<BildirimlerEkrani> {
       if (basvuru.basvuranEposta == eposta) basvurularim.add(basvuru);
     }
 
-    // Seçili filtreye uyan bildirimler
+    // Kişisel bildirimler (başvuru ve katılım) seçili filtreye göre süzülür.
+    // Uygulama ile ilgili bildirimler (yeni etkinlik, gezi, duyuru) ayrı listede tutulur.
     List<Bildirim> gosterilecekler = [];
+    List<Bildirim> uygulamaBildirimleri = [];
     for (Bildirim bildirim in bildirimler) {
-      if (_seciliFiltre == 'TÜMÜ' ||
+      if (bildirim.tur == 'genel') {
+        uygulamaBildirimleri.add(bildirim);
+      } else if (_seciliFiltre == 'TÜMÜ' ||
           (_seciliFiltre == 'KATILIMLARIM' && bildirim.tur == 'katilim') ||
           (_seciliFiltre == 'BAŞVURULAR' && bildirim.tur == 'basvuru')) {
         gosterilecekler.add(bildirim);
@@ -77,7 +81,7 @@ class _BildirimlerEkraniState extends State<BildirimlerEkrani> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (String filtre in ['TÜMÜ', 'KATILIMLARIM', 'BAŞVURULAR'])
+            for (String filtre in ['TÜMÜ', 'KATILIMLARIM', 'BAŞVURULAR', 'UYGULAMA'])
               FiltreCipi(
                 yazi: filtre,
                 secili: _seciliFiltre == filtre,
@@ -85,8 +89,8 @@ class _BildirimlerEkraniState extends State<BildirimlerEkrani> {
               ),
           ],
         ),
-        // KATILIMLARIM bölümü (BAŞVURULAR filtresinde gizlenir)
-        if (_seciliFiltre != 'BAŞVURULAR') ...[
+        // KATILIMLARIM bölümü (TÜMÜ ve KATILIMLARIM filtrelerinde görünür)
+        if (_seciliFiltre == 'TÜMÜ' || _seciliFiltre == 'KATILIMLARIM') ...[
           const BolumBasligi(yazi: 'KATILIMLARIM'),
           if (katilimlarim.isEmpty)
             const Text('Henüz bir etkinliğe katılım bildirmedin', style: TextStyle(fontSize: 12)),
@@ -111,12 +115,22 @@ class _BildirimlerEkraniState extends State<BildirimlerEkrani> {
               ),
             ),
         ],
-        BolumBasligi(
-          yazi: 'SON BİLDİRİMLER',
-          sagYazi: 'tümünü okundu say',
-          sagaTiklandi: _tumunuOkunduSay,
-        ),
-        for (Bildirim bildirim in gosterilecekler) _bildirimSatiri(bildirim),
+        // KİŞİSEL BİLDİRİMLER: başvuru kararları ve katılım bildirimleri
+        if (_seciliFiltre != 'UYGULAMA') ...[
+          BolumBasligi(
+            yazi: 'SON BİLDİRİMLER',
+            sagYazi: 'tümünü okundu say',
+            sagaTiklandi: _tumunuOkunduSay,
+          ),
+          for (Bildirim bildirim in gosterilecekler) _bildirimSatiri(bildirim),
+        ],
+        // UYGULAMA BİLDİRİMLERİ: yeni etkinlik, gezi ve duyurular ayrı bölümde
+        if (_seciliFiltre == 'TÜMÜ' || _seciliFiltre == 'UYGULAMA') ...[
+          const BolumBasligi(yazi: 'UYGULAMA BİLDİRİMLERİ'),
+          if (uygulamaBildirimleri.isEmpty)
+            const Text('Uygulama bildirimi yok', style: TextStyle(fontSize: 12)),
+          for (Bildirim bildirim in uygulamaBildirimleri) _bildirimSatiri(bildirim),
+        ],
       ],
     );
   }
